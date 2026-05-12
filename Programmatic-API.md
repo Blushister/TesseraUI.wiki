@@ -79,6 +79,52 @@ panel.onClick(() -> System.out.println("clicked"));
 panel.onRightClick(() -> openContextMenu());
 ```
 
+### Animations — keyframes (no CSS file needed)
+
+Build a keyframe animation entirely in Java with `TesseraKeyframes.builder()`, then attach it with `animate()`:
+
+```java
+TesseraKeyframes pulse = TesseraKeyframes.builder("pulse")
+    .from(s -> { s.background = 0xFF1a2a1a; s.borderColor = 0xFF22c55e; })
+    .at(50, s -> { s.background = 0xFF14532d; s.borderColor = 0xFF4ade80; })
+    .to(s ->   { s.background = 0xFF1a2a1a; s.borderColor = 0xFF22c55e; })
+    .build();
+
+// Infinite loop
+panel.animate(pulse, 1500, TesseraEasing.EASE_IN_OUT);
+
+// N iterations
+panel.animate(pulse, 1500, TesseraEasing.EASE_IN_OUT, 3);
+
+// Infinite, ping-pong
+panel.animate(pulse, 800, TesseraEasing.EASE_IN_OUT, -1, true);
+```
+
+Animatable properties inside a `TesseraStyle` stop: `background`, `borderColor`, `color`, `opacity`.
+
+### Animations — hover transitions (no CSS file needed)
+
+```java
+panel.hoverTransition("background",  250, TesseraEasing.EASE_OUT, 0xFF1e2433, 0xFF2a3450)
+     .hoverTransition("border-color", 250, TesseraEasing.EASE_OUT, 0xFFB87333, 0xFFE8A24A);
+```
+
+Supported properties: `background`, `border-color`, `color`.
+
+### v-for / v-if helpers
+
+```java
+// v-for — add one widget per item
+panel.addFor(playerList, player ->
+    new TesseraLabel(0, 0, 120, 10, player.getName()).color(TesseraPalette.CREAM));
+
+// v-if — add widget only when condition is true
+panel.addIf(isAdmin, adminButton);
+
+// v-if with lazy factory — widget is never created when condition is false
+panel.addIf(isAdmin, () -> buildAdminPanel());
+```
+
 ---
 
 ## TesseraLabel
