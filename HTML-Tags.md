@@ -159,7 +159,9 @@ Scrollable list that renders only visible rows — use this for large datasets.
 
 If no CSS height is provided, `<virtual-list>` participates in parent flex layout and grows to available space. Rows are cached around the visible window; focused rows are kept so inputs inside a virtual list continue receiving keyboard events.
 
-For `v-for="row in rows"`, per-row model keys must use the loop variable prefix, e.g. `row.name.0`, `row.action.0`.
+For `v-for="row in rows"`, per-row model keys must use the loop variable prefix, e.g. `row.name.0`, `row.action.0`. The row template should also use that prefix (`{{ row.name }}`, `onclick="{{ row.action }}"`).
+
+Compatibility note: bare row keys such as `{{ name }}` are still resolved for older templates, but the prefixed form is recommended.
 
 ### `<hr>`
 

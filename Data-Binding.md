@@ -95,7 +95,9 @@ TesseraModel model = TesseraModel.of(Map.of(
 
 `item` is the loop variable. Inside the template, `{{ item.name }}` resolves to `item.name.<index>` from the model.
 
-The same rule applies inside `<virtual-list v-for="item in items">`: row data must still be keyed with the loop variable prefix (`item.name.0`, `item.action.0`, ...).
+The same rule applies inside `<virtual-list v-for="item in items">`: row data must still be keyed with the loop variable prefix (`item.name.0`, `item.action.0`, ...), and row templates should use the loop variable prefix (`{{ item.name }}`, `onclick="{{ item.action }}"`).
+
+For compatibility with early 1.0 templates, `<virtual-list>` also accepts bare row keys such as `{{ name }}`. Prefer the prefixed form because it matches regular `v-for` and avoids ambiguity in nested templates.
 
 ### Nested access
 

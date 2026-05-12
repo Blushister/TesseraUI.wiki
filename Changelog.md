@@ -19,6 +19,7 @@
 - **Couleur transparente animable** — `0x00000000` est maintenant une valeur cible valide pour les animations.
 - **`DragContext.render()` safety** — position et shader color restaurés via `try/finally`.
 - **`VirtualList.mouseScrolled()`** — scroll consommé uniquement si la liste a réellement bougé.
+- **`<virtual-list v-for>` prefixed bindings** — les rows acceptent maintenant la syntaxe documentée `{{ row.name }}` / `onclick="{{ row.action }}"` avec des clés modèle `row.name.0`, tout en conservant la compatibilité avec les clés nues `{{ name }}`.
 - **Hot Reload double activation** — `activate()` ne spawne plus plusieurs threads watcher.
 - **Hot Reload path traversal** — les `resourceId` contenant `../` hors `assets/` lèvent une `SecurityException`.
 
