@@ -28,18 +28,18 @@ Each test screen demonstrates a specific set of TesseraUI features. Open them in
 | `/tessera test-html` | HTML rendering | Full HTML template pipeline |
 | `/tessera test-table` | Tables | `<table>`, `<thead>`, `<tbody>`, sorting |
 | `/tessera test-radius` | Border radius | Rounded corners |
-| `/tessera test-v12` | v1.2 features | Grid layout, CSS variables |
-| `/tessera test-v13` | v1.3 features | `@media` queries |
-| `/tessera test-v14` | v1.4 features | Component system (`<template>`, `<slot>`) |
-| `/tessera test-v15` | v1.5 features | `v-for`, `v-if`, `v-show` |
-| `/tessera test-v16` | v1.6 features | Tabs, virtual list |
-| `/tessera test-v17` | v1.7 features | Item slots, inventory picker |
-| `/tessera test-v18` | v1.8 features | Drag and drop |
-| `/tessera test-v19` | v1.9 features | Absolute positioning |
-| `/tessera test-v20` | v2.0 features | Rich text, inline elements |
-| `/tessera test-v21` | v2.1 features | i18n, `data-i18n`, `{{ t:key }}` |
-| `/tessera test-v22` | v2.2 features | Dropdown, checkbox, slider |
-| `/tessera test-v23` | v2.3 features | CSS Animations: `transition`, `@keyframes` |
+| `/tessera test-v12` | Grid & variables | Grid layout, CSS variables |
+| `/tessera test-v13` | Media queries | `@media` queries |
+| `/tessera test-v14` | Components | Component system (`<template>`, `<slot>`) |
+| `/tessera test-v15` | Directives | `v-for`, `v-if`, `v-show` |
+| `/tessera test-v16` | Tabs & lists | Tabs, virtual list |
+| `/tessera test-v17` | Item slots | Item slots, inventory picker |
+| `/tessera test-v18` | Drag and drop | Draggable widgets, drop zones |
+| `/tessera test-v19` | Positioning | Absolute positioning |
+| `/tessera test-v20` | Rich text | Inline elements, mixed styles |
+| `/tessera test-v21` | i18n | `data-i18n`, `{{ t:key }}` |
+| `/tessera test-v22` | Form inputs | Dropdown, checkbox, slider |
+| `/tessera test-v23` | CSS Animations | `transition`, `@keyframes` |
 
 ---
 

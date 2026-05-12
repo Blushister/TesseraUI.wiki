@@ -1,6 +1,6 @@
 # CSS Animations
 
-TesseraUI v2.3 adds a full CSS animation engine supporting hover transitions and `@keyframes` animations with easing, looping, and alternation.
+TesseraUI includes a full CSS animation engine supporting hover transitions and `@keyframes` animations with easing, looping, and alternation.
 
 Animatable properties: **`background`**, **`border-color`**, **`color`**, **`opacity`** (keyframes only).
 

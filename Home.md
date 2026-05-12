@@ -3,7 +3,7 @@
 **TesseraUI** is a lightweight HTML + CSS template renderer for NeoForge mods.  
 Write your Minecraft screens in plain HTML and CSS — TesseraUI parses them at runtime and renders native widgets. No JavaScript, no browser engine.
 
-> **Version 2.3** · NeoForge 1.21.1 · Java 21  
+> **Version 1.0** · NeoForge 1.21.1 · Java 21  
 > Author: [Blushister](https://github.com/Blushister) · [GitHub](https://github.com/Blushister/TesseraUI)
 
 ---
@@ -41,7 +41,7 @@ Write your Minecraft screens in plain HTML and CSS — TesseraUI parses them at 
 | [[Getting Started]] | Installation, first screen in 5 minutes |
 | [[HTML Tags]] | All supported HTML elements and attributes |
 | [[CSS Reference]] | Every supported CSS property |
-| [[CSS Animations]] | `transition` and `@keyframes` (v2.3) |
+| [[CSS Animations]] | `transition` and `@keyframes` |
 | [[Layout System]] | Flexbox, grid, positioning explained |
 | [[Data Binding]] | `{{ }}`, `v-for`, `v-if`, `v-show` |
 | [[Component System]] | `<template>` and `<slot>` |
