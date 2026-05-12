@@ -6,6 +6,20 @@ TesseraUI supports a curated subset of HTML tags mapped to native Minecraft widg
 
 ## Layout containers
 
+### `<link rel="stylesheet">`
+
+Declares a shared stylesheet from the HTML template. The linked CSS is loaded before the template's companion `.css` file.
+
+```html
+<col>
+  <link rel="stylesheet" href="yourmod:ui/shared.css"/>
+  <link rel="stylesheet" href="forms.css"/>
+  <label class="field-label">Name</label>
+</col>
+```
+
+`href` can be a full resource id (`yourmod:ui/shared.css`) or a path relative to the current template (`forms.css`).
+
 ### `<col>` / `<div>`
 
 Vertical flex container (children stacked top to bottom).
@@ -112,6 +126,8 @@ Pill-shaped label, useful for tags and status chips.
 <badge class="rarity-epic">Epic</badge>
 ```
 
+By default, a badge has a transparent background. Set `background` in CSS when you want a chip fill.
+
 ### `<ul>` / `<ol>` / `<li>`
 
 Unordered or ordered list.
@@ -133,10 +149,17 @@ Unordered or ordered list.
 Scrollable list that renders only visible rows — use this for large datasets.
 
 ```html
-<virtual-list id="myList" row-height="18"/>
+<virtual-list id="myList" v-for="row in rows" row-height="18">
+  <row>
+    <label>{{ row.name }}</label>
+    <button onclick="{{ row.action }}">Open</button>
+  </row>
+</virtual-list>
 ```
 
-Populate it from Java by passing a `TesseraVirtualList` to the template model, or build it programmatically (see [[Programmatic API]]).
+If no CSS height is provided, `<virtual-list>` participates in parent flex layout and grows to available space. Rows are cached around the visible window; focused rows are kept so inputs inside a virtual list continue receiving keyboard events.
+
+For `v-for="row in rows"`, per-row model keys must use the loop variable prefix, e.g. `row.name.0`, `row.action.0`.
 
 ### `<hr>`
 
@@ -177,6 +200,8 @@ Single-line text field.
 | `maxlength` | `64` | Maximum character count |
 | `oninput` | — | Callback on every keystroke |
 | `onsubmit` | — | Callback on Enter key |
+
+Use a stable `id` when the screen rebuilds and pass a `TesseraRenderContext` to preserve text, cursor, and focus state.
 
 ### `<textarea>`
 
@@ -306,4 +331,5 @@ Displays a single Minecraft item. See [[Item Slots]] for the full API.
 | `drag-payload="value"` | Payload string for drag-and-drop |
 | `data-i18n="key"` | Replace text with translation key |
 | `tooltip="text"` | Hover tooltip |
+| `tooltip-i18n="key"` | Hover tooltip resolved through Minecraft i18n |
 | `tabindex="-1"` | Exclude from tab focus order |

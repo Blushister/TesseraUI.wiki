@@ -39,7 +39,7 @@ public class ClientSetup {
 }
 ```
 
-With hot-reload enabled, TesseraUI watches template files for changes and invalidates the cache automatically. Reopen the screen to see the updates.
+With hot-reload enabled, TesseraUI watches template files for changes and invalidates the cache automatically. This includes companion CSS files and CSS files referenced through `<link rel="stylesheet" href="...">`. Reopen the screen to see the updates.
 
 > **Warning:** Do not call `TesseraHotReload.tryEnable(true)` in production builds. It adds a file-watcher thread and uses disk I/O on every screen open.
 
@@ -59,7 +59,7 @@ Then call `rebuild()` in your screen's `init()` method to re-render.
 
 ## Security
 
-Resource IDs passed to `TesseraHotReload.resolveHtml()` and `resolveCss()` are validated against the `assets/` directory. Any path that would escape `assets/` (e.g. a `resourceId` containing `../`) throws a `SecurityException`. This prevents accidental or malicious access to files outside the watched asset tree.
+Resource IDs passed to `TesseraHotReload.resolveHtml()`, `resolveCss()`, and linked stylesheet resolution are validated against the `assets/` directory. Any path that would escape `assets/` (e.g. a `resourceId` containing `../`) throws a `SecurityException`. This prevents accidental or malicious access to files outside the watched asset tree.
 
 ---
 

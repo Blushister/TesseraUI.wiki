@@ -34,6 +34,11 @@ Write your Minecraft screens in plain HTML and CSS — TesseraUI parses them at 
 
 ---
 
+### Recent additions
+
+- **Shared stylesheets** — declare common CSS with `<link rel="stylesheet" href="...">`
+- **Persistent input state** — `TesseraRenderContext` keeps form state across rebuilds
+
 ## Wiki pages
 
 | Page | Contents |

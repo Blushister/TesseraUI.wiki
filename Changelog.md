@@ -22,7 +22,12 @@
 - **Hot Reload double activation** — `activate()` ne spawne plus plusieurs threads watcher.
 - **Hot Reload path traversal** — les `resourceId` contenant `../` hors `assets/` lèvent une `SecurityException`.
 
+- **Inputs persistants** — `TesseraRenderContext` conserve texte, curseur et focus entre rebuilds pour les inputs avec `id`.
+- **`<virtual-list>`** — cache borné autour de la fenêtre visible, rows focus conservées, forwarding clavier pour les inputs en row.
+- **`<badge>`** — fond par défaut transparent au lieu d'un style visuel imposé.
+
 ### Core pipeline
+- `TesseraRenderContext` — per-screen transient state for rebuild-safe inputs
 - `TesseraTemplateRenderer` — HTML → widget tree pipeline
 - `TesseraCssParser` — CSS parser with full selector support
 - `TesseraModel` — flat key-value data binding with `{{ }}` expressions
@@ -32,6 +37,8 @@
 - `TesseraPalette` — copper-patina design system
 
 ### Layout
+- Shared CSS from HTML — `<link rel="stylesheet" href="...">`
+
 - Flexbox engine — `flex-grow`, `flex-shrink`, `flex-basis`, `flex-wrap`
 - `justify-content`, `align-items`, `align-self`, `margin-top: auto`
 - `gap`, `padding`, `margin`, `width`, `height`, `min/max-width/height`
@@ -70,7 +77,7 @@
 `<h1>`–`<h6>`, `<p>`, `<span>`, `<strong>`, `<b>`, `<em>`, `<i>`, `<a>`, `<badge>`,
 `<ul>`, `<ol>`, `<li>`, `<hr>`, `<tabs>`, `<tab>`, `<virtual-list>`,
 `<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<td>`, `<th>`,
-`<img>`, `<icon>`, `<item-slot>`
+`<img>`, `<icon>`, `<item-slot>`, `<link>`
 
 ### Data binding & directives
 - `{{ expr }}` — inline expressions with ternary, string concatenation, `t:key` translations

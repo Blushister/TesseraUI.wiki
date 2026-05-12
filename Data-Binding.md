@@ -95,6 +95,8 @@ TesseraModel model = TesseraModel.of(Map.of(
 
 `item` is the loop variable. Inside the template, `{{ item.name }}` resolves to `item.name.<index>` from the model.
 
+The same rule applies inside `<virtual-list v-for="item in items">`: row data must still be keyed with the loop variable prefix (`item.name.0`, `item.action.0`, ...).
+
 ### Nested access
 
 ```html
@@ -175,6 +177,37 @@ Bindings work in attributes too:
 <item-slot item="{{ player.heldItem }}"/>
 <input value="{{ config.defaultName }}"/>
 ```
+
+If an attribute binding cannot be resolved, the literal `{{ ... }}` text remains in the attribute. For handler attributes such as `onclick="{{ actionKey }}"`, TesseraUI logs a warning because the button would otherwise be silently inert.
+
+---
+
+## Stateful inputs across rebuilds
+
+Templates are rebuilt from scratch when you call `TesseraTemplateRenderer.build(...)`. To keep input text, cursor, selection, and focus across rebuilds:
+
+1. Give every stateful `<input>` / `<textarea>` a stable `id`.
+2. Keep one `TesseraRenderContext` field on your screen.
+3. Pass that context into the renderer.
+
+```html
+<input id="search" value="{{ search.default }}" oninput="onSearch"/>
+```
+
+```java
+private final TesseraRenderContext renderContext = new TesseraRenderContext();
+
+root = TesseraTemplateRenderer.build(
+    TesseraTemplate.load("yourmod:ui/search"),
+    model,
+    clickHandlers,
+    inputHandlers,
+    renderContext,
+    x, y, w, h
+);
+```
+
+If a context is provided and an `<input>` or `<textarea>` has no `id`, TesseraUI logs a warning because that widget cannot persist state.
 
 ---
 

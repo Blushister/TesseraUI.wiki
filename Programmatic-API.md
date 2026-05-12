@@ -204,6 +204,21 @@ private final TesseraInputState nameState = new TesseraInputState();
 input.state(nameState);
 ```
 
+For HTML templates, prefer `TesseraRenderContext`: give each `<input>` / `<textarea>` a stable `id` and pass the same context to `TesseraTemplateRenderer.build(...)` on every rebuild.
+
+```java
+private final TesseraRenderContext renderContext = new TesseraRenderContext();
+
+root = TesseraTemplateRenderer.build(
+    TesseraTemplate.load("yourmod:ui/form"),
+    model,
+    clickHandlers,
+    inputHandlers,
+    renderContext,
+    x, y, w, h
+);
+```
+
 ---
 
 ## TesseraTextArea

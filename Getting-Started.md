@@ -14,9 +14,11 @@ repositories {
 }
 
 dependencies {
-    implementation fg.deobf("curse.maven:tesseraui-<project-id>:latest")
+    implementation "curse.maven:tesseraui-<project-id>:<file-id>"
 }
 ```
+
+Use a concrete CurseForge file id instead of `latest` for reproducible builds. If your mod still uses ForgeGradle-style dependency helpers, adapt the dependency line to that build system.
 
 Declare it in `src/main/resources/META-INF/neoforge.mods.toml`:
 
@@ -37,8 +39,10 @@ Create `src/main/resources/assets/yourmod/ui/my_screen.html`:
 
 ```html
 <col>
+  <link rel="stylesheet" href="shared.css"/>
   <h2>My Mod</h2>
   <p>Welcome, {{ player.name }}!</p>
+  <input id="playerName" value="{{ player.name }}" oninput="renamePlayer"/>
   <button onclick="openSettings">Settings</button>
 </col>
 ```
@@ -65,6 +69,8 @@ button:hover { background: #7C5A2E; }
 ```
 
 > **Convention:** TesseraUI automatically loads `<name>.css` when it loads `<name>.html` — no explicit link needed.
+>
+> Use `<link rel="stylesheet" href="...">` only for shared CSS used by several templates.
 
 ---
 
@@ -74,6 +80,7 @@ button:hover { background: #7C5A2E; }
 public class MyScreen extends TesseraScreen {
 
     private TesseraPanel root;
+    private final TesseraRenderContext renderContext = new TesseraRenderContext();
 
     public MyScreen() {
         super(Component.literal("My Screen"));
@@ -94,6 +101,8 @@ public class MyScreen extends TesseraScreen {
             TesseraTemplate.load("yourmod:ui/my_screen"),
             model,
             Map.of("openSettings", this::openSettings),
+            Map.of("renamePlayer", this::renamePlayer),
+            renderContext,
             px, py, pw, ph
         );
     }
@@ -104,10 +113,14 @@ public class MyScreen extends TesseraScreen {
     private void openSettings() {
         // open another screen or handle the click
     }
+
+    private void renamePlayer(String value) {
+        // update your screen state or config model
+    }
 }
 ```
 
-`TesseraScreen` automatically wires `render()`, `mouseClicked()`, `keyPressed()`, and `mouseScrolled()`.
+`TesseraScreen` automatically wires `render()`, `mouseClicked()`, `keyPressed()`, and `mouseScrolled()`. Reuse the same `TesseraRenderContext` across rebuilds so inputs with an `id` keep their text, cursor, and focus state.
 
 ---
 

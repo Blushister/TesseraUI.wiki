@@ -11,6 +11,40 @@ TesseraUI implements a subset of CSS 3 focused on layout, visual styling, and an
 
 ---
 
+## Stylesheet loading
+
+For a template loaded as `yourmod:ui/my_screen`, TesseraUI automatically loads:
+
+```text
+assets/yourmod/ui/my_screen.html
+assets/yourmod/ui/my_screen.css
+```
+
+You can also share CSS between templates directly from HTML:
+
+```html
+<col>
+  <link rel="stylesheet" href="yourmod:ui/shared.css"/>
+  <h2 class="screen-title">Settings</h2>
+</col>
+```
+
+Relative links resolve beside the current template:
+
+```html
+<link rel="stylesheet" href="shared.css"/>
+```
+
+Cascade order is:
+
+1. Global styles registered from Java with `TesseraTemplate.addGlobalStylesheet(...)`
+2. HTML `<link rel="stylesheet" href="...">` stylesheets, in document order
+3. The companion CSS file, e.g. `my_screen.css`
+
+The local companion CSS wins over linked/global CSS when specificity is equal.
+
+---
+
 ## Selectors
 
 ```css
