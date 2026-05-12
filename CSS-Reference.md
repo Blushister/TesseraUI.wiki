@@ -2,6 +2,13 @@
 
 TesseraUI implements a subset of CSS 3 focused on layout, visual styling, and animations. Unsupported properties are silently ignored.
 
+> **Comments:** Both single-line and multiline CSS comments are supported.
+> ```css
+> /* This is a valid
+>    multiline comment */
+> .panel { background: #1A1208; }
+> ```
+
 ---
 
 ## Selectors
@@ -89,7 +96,7 @@ Adapt layout to Minecraft's GUI-scaled viewport width (changes with the GUI Scal
 | `padding` | px (1–4 values) | Inner spacing (all sides, or T/R/B/L) |
 | `padding-top`, `padding-right`, `padding-bottom`, `padding-left` | px | Individual sides |
 | `margin` | px (1–4 values) | Outer spacing |
-| `margin-top` | px or `auto` | `auto` pushes element to end of column |
+| `margin-top` | px or `auto` | `auto` pushes element to end of column; a more-specific rule can reset it to a px value |
 | `margin-right`, `margin-bottom`, `margin-left` | px | Individual sides |
 | `width` | px or `%` | Fixed or relative width |
 | `height` | px or `%` | Fixed or relative height |
@@ -169,8 +176,10 @@ color: #80FF8800;   /* 50% transparent orange */
 /* rgb() */
 color: rgb(255, 128, 0);
 
-/* rgba() */
+/* rgba() — alpha is a float in [0, 1]; values outside this range are clamped */
 color: rgba(255, 128, 0, 0.5);   /* 50% transparent orange */
+color: rgba(255, 128, 0, 1.0);   /* fully opaque — same as rgb() */
+color: rgba(255, 128, 0, 0.0);   /* fully transparent */
 ```
 
 **Available named colors:** `white`, `black`, `red`, `green`, `lime`, `blue`, `yellow`, `gray`/`grey`, `silver`, `orange`, `purple`, `cyan`, `magenta`, `pink`, `brown`, `navy`, `teal`, `gold`, `copper`, `maroon`, `olive`, `aqua`, `fuchsia`, `indigo`, `violet`, `coral`, `salmon`, `khaki`, `beige`, `transparent`.

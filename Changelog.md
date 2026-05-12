@@ -6,6 +6,22 @@
 
 **Initial release — full feature set**
 
+### Bug fixes
+- **`v-if` / `v-show` bare expressions** — `v-if="count > 0"` évalue correctement. Les expressions nues sans `{{ }}` étaient toujours vraies.
+- **String comparison** — `status == 'ready'` fait une comparaison string. Les deux côtés étaient convertis en `double` et tout comparait à `0 == 0`.
+- **RHS model resolution** — `a == b` avec deux clés modèle compare les valeurs résolues.
+- **Quote-aware operator parsing** — un opérateur dans un littéral quoté (`status == 'a > b'`) n'est plus interprété comme opérateur de comparaison.
+- **Clé absente** — une clé absente du modèle vaut `""`, pas `0`. `missing == 0` retourne `false`.
+- **Commentaires CSS multilignes** — `/* ... */` sur plusieurs lignes correctement supprimés.
+- **`rgba()` alpha clamping** — les valeurs hors `[0, 1]` sont clampées au lieu de wrapper.
+- **`margin-top: auto` cascade** — une règle plus spécifique peut réinitialiser `auto` en valeur px.
+- **Transition memory leak** — les transitions n'étaient jamais supprimées après leur fin.
+- **Couleur transparente animable** — `0x00000000` est maintenant une valeur cible valide pour les animations.
+- **`DragContext.render()` safety** — position et shader color restaurés via `try/finally`.
+- **`VirtualList.mouseScrolled()`** — scroll consommé uniquement si la liste a réellement bougé.
+- **Hot Reload double activation** — `activate()` ne spawne plus plusieurs threads watcher.
+- **Hot Reload path traversal** — les `resourceId` contenant `../` hors `assets/` lèvent une `SecurityException`.
+
 ### Core pipeline
 - `TesseraTemplateRenderer` — HTML → widget tree pipeline
 - `TesseraCssParser` — CSS parser with full selector support

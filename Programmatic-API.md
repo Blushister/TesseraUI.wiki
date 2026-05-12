@@ -55,6 +55,22 @@ panel.add(child, 1);
 panel.add(child, 1f, 1f, 0, 0, 0, null, false, 0, 0, 0, 0);
 ```
 
+### margin-top: auto
+
+To push a child to the end of a column (equivalent to CSS `margin-top: auto`), use `TesseraStyle.setMarginTopAuto()` when building the child's style, or pass `true` as the `marginTopAuto` argument in `panel.add()`:
+
+```java
+// Via panel.add — pushes the child to the bottom of the column
+panel.add(footerWidget, 0f, 0f, TesseraStyle.UNSET, 0, 0, null, true, 0, 0, 0, 0);
+
+// Via TesseraStyle — preferred when the style is built separately
+TesseraStyle style = new TesseraStyle();
+style.setMarginTopAuto(true);
+```
+
+> **Note:** Use `setMarginTopAuto(boolean)` rather than assigning `style.marginTopAuto = true` directly when you need CSS cascade to correctly override it later — the setter marks the field as explicitly defined so `merge()` handles it properly.
+```
+
 ### Layout
 
 Call `layout()` after adding all children or after resizing:

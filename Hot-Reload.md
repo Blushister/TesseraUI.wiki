@@ -57,6 +57,12 @@ Then call `rebuild()` in your screen's `init()` method to re-render.
 
 ---
 
+## Security
+
+Resource IDs passed to `TesseraHotReload.resolveHtml()` and `resolveCss()` are validated against the `assets/` directory. Any path that would escape `assets/` (e.g. a `resourceId` containing `../`) throws a `SecurityException`. This prevents accidental or malicious access to files outside the watched asset tree.
+
+---
+
 ## Recommended development setup
 
 ```java

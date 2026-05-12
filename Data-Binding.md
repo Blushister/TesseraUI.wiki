@@ -46,6 +46,16 @@ Reference model values directly:
 
 Supported operators: `==`, `!=`, `>`, `<`, `>=`, `<=`.
 
+String literals in ternary conditions must also be quoted:
+
+```html
+<!-- ✓ Correct -->
+<label>{{ player.rank == 'admin' ? "Administrator" : "Player" }}</label>
+
+<!-- ✗ Wrong — looks up model key "admin", not the string -->
+<label>{{ player.rank == admin ? "Administrator" : "Player" }}</label>
+```
+
 ### Translation in expression
 
 ```html
@@ -108,13 +118,36 @@ Completely removes the element and its layout space when the expression is falsy
 
 The element is not rendered and takes no space in the layout when the condition is false.
 
+Expressions can be written **bare** or wrapped in `{{ }}` — both forms are equivalent:
+
 ```html
-<!-- Numeric comparison -->
+<!-- Bare expression (recommended) -->
 <label v-if="items.count > 0">{{ items.count }} items available</label>
 
-<!-- String equality -->
-<badge v-if="player.rank == admin">Admin</badge>
+<!-- Wrapped — also works -->
+<label v-if="{{ items.count > 0 }}">{{ items.count }} items available</label>
 ```
+
+### Supported comparisons
+
+```html
+<!-- Numeric: both sides resolved from model or as literals -->
+<badge v-if="player.level >= 10">Expert</badge>
+
+<!-- String equality: quote the literal with single or double quotes -->
+<badge v-if="player.rank == 'admin'">Admin</badge>
+<badge v-if="player.rank != 'guest'">Member</badge>
+
+<!-- Two model keys compared -->
+<label v-if="score == highScore">New record!</label>
+
+<!-- Truthy check (true / 1 / yes / on) -->
+<row v-if="player.isOnline">● Online</row>
+```
+
+> **Note:** Always quote string literals with `'...'` or `"..."`. An unquoted value like `player.rank == admin` looks up the key `admin` in the model, not the string `"admin"`. If the key is absent, it is treated as an empty string.
+
+> **Missing keys:** A key that is not in the model resolves to `""` (empty string), not `0`. So `missing == 0` is `false`, not `true`.
 
 ---
 
@@ -124,6 +157,9 @@ Keeps the element in the layout (space is preserved) but hides it:
 
 ```html
 <label v-show="player.isOnline">● Online</label>
+
+<!-- Same expression syntax as v-if: bare or wrapped, string literals quoted -->
+<label v-show="status == 'active'">Active</label>
 ```
 
 Use `v-show` when you want to avoid layout shifts on state changes. Use `v-if` when the element should never reserve space.
