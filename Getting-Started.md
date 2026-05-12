@@ -24,7 +24,7 @@ Declare it in `src/main/resources/META-INF/neoforge.mods.toml`:
 [[dependencies.yourmod]]
     modId = "tesseraui"
     type = "required"
-    versionRange = "[2.0,)"
+    versionRange = "[1.0,)"
     ordering = "NONE"
     side = "CLIENT"
 ```

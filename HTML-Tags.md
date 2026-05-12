@@ -112,16 +112,31 @@ Pill-shaped label, useful for tags and status chips.
 <badge class="rarity-epic">Epic</badge>
 ```
 
-### `<ul>` / `<li>`
+### `<ul>` / `<ol>` / `<li>`
 
-Unordered list with bullet points.
+Unordered or ordered list.
 
 ```html
 <ul>
   <li>First item</li>
   <li>Second item</li>
 </ul>
+
+<ol>
+  <li>Step one</li>
+  <li>Step two</li>
+</ol>
 ```
+
+### `<virtual-list>`
+
+Scrollable list that renders only visible rows — use this for large datasets.
+
+```html
+<virtual-list id="myList" row-height="18"/>
+```
+
+Populate it from Java by passing a `TesseraVirtualList` to the template model, or build it programmatically (see [[Programmatic API]]).
 
 ### `<hr>`
 

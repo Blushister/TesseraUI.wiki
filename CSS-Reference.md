@@ -168,6 +168,9 @@ color: #80FF8800;   /* 50% transparent orange */
 
 /* rgb() */
 color: rgb(255, 128, 0);
+
+/* rgba() */
+color: rgba(255, 128, 0, 0.5);   /* 50% transparent orange */
 ```
 
 **Available named colors:** `white`, `black`, `red`, `green`, `lime`, `blue`, `yellow`, `gray`/`grey`, `silver`, `orange`, `purple`, `cyan`, `magenta`, `pink`, `brown`, `navy`, `teal`, `gold`, `copper`, `maroon`, `olive`, `aqua`, `fuchsia`, `indigo`, `violet`, `coral`, `salmon`, `khaki`, `beige`, `transparent`.

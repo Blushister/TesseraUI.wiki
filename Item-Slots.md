@@ -78,20 +78,10 @@ panel.add(grid);
 
 Items can be dragged between slots in the grid without any extra wiring.
 
-### Listening to changes
-
-```java
-grid.onChange((index, stack) -> {
-    inventory[index] = stack;
-    saveInventory();
-});
-```
-
 ### Reading items
 
 ```java
 ItemStack stack = grid.getItem(index);
-ItemStack[] all = grid.getItems();
 ```
 
 ---

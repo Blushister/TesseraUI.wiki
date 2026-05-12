@@ -24,7 +24,7 @@ This clears the template cache. The next time any TesseraUI screen is opened, it
 
 ## Enabling automatic disk-watch (development)
 
-For hands-free reloading, call `TesseraHotReload.enable()` early in your mod's client initialization:
+For hands-free reloading, call `TesseraHotReload.tryEnable(boolean devEnvironment)` early in your mod's client initialization:
 
 ```java
 @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -33,7 +33,7 @@ public class ClientSetup {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            TesseraHotReload.enable();
+            TesseraHotReload.tryEnable(FMLEnvironment.production == false);
         }
     }
 }
@@ -41,20 +41,16 @@ public class ClientSetup {
 
 With hot-reload enabled, TesseraUI watches template files for changes and invalidates the cache automatically. Reopen the screen to see the updates.
 
-> **Warning:** Do not call `TesseraHotReload.enable()` in production builds. It adds a file-watcher thread and uses disk I/O on every screen open.
+> **Warning:** Do not call `TesseraHotReload.tryEnable(true)` in production builds. It adds a file-watcher thread and uses disk I/O on every screen open.
 
 ---
 
 ## Manual cache invalidation
 
-You can also invalidate the cache programmatically:
+You can also invalidate the entire cache programmatically:
 
 ```java
-// Invalidate everything
 TesseraHotReload.invalidateAll();
-
-// Invalidate a specific template
-TesseraHotReload.invalidate("yourmod:ui/my_screen");
 ```
 
 Then call `rebuild()` in your screen's `init()` method to re-render.
@@ -71,7 +67,7 @@ protected void init() {
 }
 
 private void rebuild() {
-    TesseraHotReload.invalidateAll(); // only in dev builds
+    TesseraHotReload.invalidateAll();   // call only in dev builds
     root = TesseraTemplateRenderer.build(
         TesseraTemplate.load("yourmod:ui/my_screen"),
         model, handlers,

@@ -2,7 +2,7 @@
 
 TesseraUI v2.3 adds a full CSS animation engine supporting hover transitions and `@keyframes` animations with easing, looping, and alternation.
 
-Animatable properties: **`background`**, **`border-color`**, **`opacity`**.
+Animatable properties: **`background`**, **`border-color`**, **`color`**, **`opacity`** (keyframes only).
 
 ---
 
@@ -21,7 +21,7 @@ transition: background 250ms ease-out, border-color 250ms ease-out;
 
 | Token | Values |
 |-------|--------|
-| `<property>` | `background`, `border-color`, `opacity`, `all` |
+| `<property>` | `background`, `border-color`, `color`, `all` |
 | `<duration>` | `250ms`, `0.25s` |
 | `<easing>` | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` (default: `ease`) |
 | `<delay>` | `100ms`, `0.1s` (default: `0`) |
@@ -146,9 +146,9 @@ A panel can have both a hover transition and a `@keyframes` animation at the sam
   /* Keyframe animation runs continuously */
   animation: pulse 1500ms ease-in-out infinite;
   /* Hover transition runs on top */
-  transition: opacity 150ms ease-out;
+  transition: border-color 150ms ease-out;
 }
-.live-card:hover { opacity: 0.75; }
+.live-card:hover { border-color: #4ade80; }
 ```
 
 ---

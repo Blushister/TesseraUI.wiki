@@ -153,7 +153,6 @@ TesseraTextArea ta = new TesseraTextArea(0, 0, 200, 60);
 ta
     .placeholder("Write here…")
     .maxLength(2048)
-    .rows(4)
     .bgColor(0xFF2A2010)
     .onChange(value -> this.notes = value);
 ```
