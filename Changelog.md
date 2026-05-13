@@ -22,8 +22,11 @@
 - **`<virtual-list v-for>` prefixed bindings** — les rows acceptent maintenant la syntaxe documentée `{{ row.name }}` / `onclick="{{ row.action }}"` avec des clés modèle `row.name.0`, tout en conservant la compatibilité avec les clés nues `{{ name }}`.
 - **Hot Reload double activation** — `activate()` ne spawne plus plusieurs threads watcher.
 - **Hot Reload path traversal** — les `resourceId` contenant `../` hors `assets/` lèvent une `SecurityException`.
+- **Templates HTML UTF-8 BOM** — le parser tolère un BOM initial et le renderer renvoie une erreur lisible si un template n'a pas de root.
 
 - **Inputs persistants** — `TesseraRenderContext` conserve texte, curseur et focus entre rebuilds pour les inputs avec `id`.
+- **Input autocomplete** — `TesseraInput` et `<input>` supportent `suggestions` / `autocomplete`, navigation Up/Down, acceptation Enter/Tab.
+- **Input state cleanup** — `TesseraRenderContext` expose `clearInput`, `clearInputsWithPrefix` et `clearInputsMatching`.
 - **`<virtual-list>`** — cache borné autour de la fenêtre visible, rows focus conservées, forwarding clavier pour les inputs en row.
 - **`<badge>`** — fond par défaut transparent au lieu d'un style visuel imposé.
 

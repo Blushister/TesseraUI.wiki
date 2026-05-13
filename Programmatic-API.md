@@ -185,6 +185,8 @@ input
     .placeholder("Enter name…")
     .text("default")
     .maxLength(32)
+    .suggestions(List.of("minecraft:diamond", "minecraft:emerald"))
+    .autocomplete(true)
     .bgColor(0xFF2A2010)
     .borderColor(TesseraPalette.COPPER_LO)
     .textColor(TesseraPalette.CREAM)
@@ -217,6 +219,14 @@ root = TesseraTemplateRenderer.build(
     renderContext,
     x, y, w, h
 );
+```
+
+When rows are added, deleted, or reordered, clear stale input state before rebuilding:
+
+```java
+renderContext.clearInput("name");
+renderContext.clearInputsWithPrefix("phase");
+renderContext.clearInputsMatching(id -> id.startsWith("reward") || id.startsWith("drop"));
 ```
 
 ---

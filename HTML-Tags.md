@@ -192,6 +192,12 @@ Single-line text field.
 
 ```html
 <input id="username" placeholder="Enter name" maxlength="32"/>
+
+<!-- Comma, semicolon, or pipe separated suggestions -->
+<input id="item" value="{{ item }}" suggestions="minecraft:diamond,minecraft:emerald" oninput="onItem"/>
+
+<!-- Suggestions can come from the model -->
+<input id="mob" autocomplete="{{ mobSuggestions }}" oninput="onMob"/>
 ```
 
 | Attribute | Default | Description |
@@ -202,8 +208,12 @@ Single-line text field.
 | `maxlength` | `64` | Maximum character count |
 | `oninput` | — | Callback on every keystroke |
 | `onsubmit` | — | Callback on Enter key |
+| `suggestions` | — | Suggestion list. Values can be separated with `,`, `;`, or `|`, and may use model binding |
+| `autocomplete` | `on` when suggestions exist | `off` / `false` disables the suggestion popup. Non-boolean values are treated as a suggestion list |
 
 Use a stable `id` when the screen rebuilds and pass a `TesseraRenderContext` to preserve text, cursor, and focus state.
+
+When suggestions are available, Up/Down selects an entry and Enter or Tab accepts it. The popup is rendered by the input itself, so avoid clipping it inside a parent with `overflow: hidden` unless that is intentional.
 
 ### `<textarea>`
 
