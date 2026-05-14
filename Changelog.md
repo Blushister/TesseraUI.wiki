@@ -7,6 +7,7 @@
 **Initial release — full feature set**
 
 ### Bug fixes
+- **`<badge>` layout width** - badges now report their measured text width before render, preventing overlaps when several badges are placed in the same row.
 - **`<item-slot>` CSS styling** - `background`, `:hover { background: ... }` and `border-color` are applied to the `TesseraItemSlot` widget.
 - **`v-if` / `v-show` bare expressions** — `v-if="count > 0"` évalue correctement. Les expressions nues sans `{{ }}` étaient toujours vraies.
 - **String comparison** — `status == 'ready'` fait une comparaison string. Les deux côtés étaient convertis en `double` et tout comparait à `0 == 0`.

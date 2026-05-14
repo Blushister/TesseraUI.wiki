@@ -127,6 +127,7 @@ Pill-shaped label, useful for tags and status chips.
 ```
 
 By default, a badge has a transparent background. Set `background` in CSS when you want a chip fill.
+Badges measure their text before layout, so multiple badges can be placed in a row without manual spacer elements.
 
 ### `<ul>` / `<ol>` / `<li>`
 
