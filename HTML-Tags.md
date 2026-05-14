@@ -240,7 +240,7 @@ Toggle checkbox.
 
 ### `<slider>`
 
-Continuous value slider. `oninput` is emitted when the value changes during click/drag, so labels bound to the same model can update live. Sliders use `id` as their drag identity when present, otherwise the `oninput` handler name, which lets drag continue across a template rebuild.
+Continuous value slider. `oninput` is emitted when the value changes during click/drag, so labels bound to the same model can update live. Emitted numbers are compactly formatted with up to two decimals. Sliders use `id` as their drag identity when present, otherwise the `oninput` handler name, which lets drag continue across a template rebuild.
 
 ```html
 <slider id="volume" min="0" max="100" value="80" oninput="onVolume"/>
