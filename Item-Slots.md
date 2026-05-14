@@ -17,6 +17,21 @@ TesseraUI provides three widgets for displaying and interacting with Minecraft i
 <item-slot size="24" item="minecraft:netherite_sword" onclick="onSlotClick"/>
 ```
 
+Slots can be styled with CSS. `background` changes the slot fill,
+`:hover { background: ... }` changes the hover fill, and `border-color` changes
+the 1 px frame drawn by the widget.
+
+```html
+<item-slot class="reward-slot" size="24" item="minecraft:diamond"/>
+```
+
+```css
+.reward-slot {
+  background: #120E0A;
+  border-color: #5A3518;
+}
+```
+
 | Attribute | Default | Description |
 |-----------|---------|-------------|
 | `size` | `18` | Width and height in pixels |
@@ -56,6 +71,9 @@ When `inventoryPicker(true)` is set without `onItemPicked`, the picked item simp
 ```java
 slot.showCount(false);             // hide stack count
 slot.size(24);                     // resize
+slot.slotBg(0xFF120E0A);           // normal background
+slot.hoverBg(0xFF1C120B);          // hover background
+slot.borderColor(0xFF5A3518);      // 1 px frame
 slot.onClick(this::handleClick);   // custom click handler
 ```
 

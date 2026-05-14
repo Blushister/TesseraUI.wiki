@@ -327,6 +327,19 @@ Displays a single Minecraft item. See [[Item Slots]] for the full API.
 <item-slot size="24" item="minecraft:diamond"/>
 ```
 
+The slot frame and fill can be themed from CSS:
+
+```css
+item-slot {
+  background: #120E0A;
+  border-color: #5A3518;
+}
+
+item-slot:hover {
+  background: #1C120B;
+}
+```
+
 ---
 
 ## Directives (special attributes)
