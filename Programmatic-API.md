@@ -229,6 +229,12 @@ renderContext.clearInputsWithPrefix("phase");
 renderContext.clearInputsMatching(id -> id.startsWith("reward") || id.startsWith("drop"));
 ```
 
+When code changes an input-backed model value, update the persisted widget state before rebuilding:
+
+```java
+renderContext.setInputText("name", "Alice");
+```
+
 ---
 
 ## TesseraTextArea

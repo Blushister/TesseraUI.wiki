@@ -2,6 +2,21 @@
 
 ---
 
+## v1.1
+
+**Polish release - shared UI workflows and safer rebuilds**
+
+### Added
+- **`TesseraRenderContext.setInputText(id, value)`** updates persisted input text, cursor, selection and scroll in one call.
+- **`<virtual-list>` parent fallback** - row bindings now fall back to the parent model when no per-row key exists, so global keys like `{{ s.items }}` work inside rows.
+- **`<hr>` separator rendering** - `<hr>` renders as a 1 px separator by default and can be styled through `border-color`, `background`, `color`, `height`, and `opacity`.
+
+### Improved
+- README install examples now point to the `1.1` jar and the license badge matches LGPL-3.0.
+- Release documentation now calls out the state-management helpers used by rebuild-heavy screens.
+
+---
+
 ## v1.0
 
 **Initial release — full feature set**

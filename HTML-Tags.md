@@ -164,9 +164,11 @@ For `v-for="row in rows"`, per-row model keys must use the loop variable prefix,
 
 Compatibility note: bare row keys such as `{{ name }}` are still resolved for older templates, but the prefixed form is recommended.
 
+Bindings that do not resolve to a per-row key fall back to the parent model. This lets shared values such as `{{ s.items }}` or `{{ screen.title }}` be used inside every row without duplicating them per index.
+
 ### `<hr>`
 
-A 1 px horizontal separator spanning the available width.
+A 1 px horizontal separator spanning the available width. Style it with `border-color`, `background`, `color`, `height`, and `opacity`.
 
 ```html
 <hr/>

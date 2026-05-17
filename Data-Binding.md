@@ -99,6 +99,8 @@ The same rule applies inside `<virtual-list v-for="item in items">`: row data mu
 
 For compatibility with early 1.0 templates, `<virtual-list>` also accepts bare row keys such as `{{ name }}`. Prefer the prefixed form because it matches regular `v-for` and avoids ambiguity in nested templates.
 
+Inside `<virtual-list>` rows, bindings that cannot be resolved as row data fall back to the parent model. This lets global values such as `{{ s.items }}` or `{{ screen.title }}` be shared without copying them onto every row.
+
 ### Nested access
 
 ```html
