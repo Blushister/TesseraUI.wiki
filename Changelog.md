@@ -6,6 +6,11 @@
 
 **Polish release - shared UI workflows and safer rebuilds**
 
+### Patch notes
+- Tooltips now wrap long text and clamp to the current GUI bounds instead of clipping outside the screen.
+- Tooltips inside `<virtual-list>` rows are redrawn after the list scissor is disabled, so row tooltips are no longer clipped by the list viewport.
+- `TesseraScreen` no longer toggles the debug overlay on plain `I`. The keyboard debug toggle is opt-in with `-Dtesseraui.debug.hotkey=true` and `Ctrl+Alt+I`.
+
 ### Added
 - **`TesseraRenderContext.setInputText(id, value)`** updates persisted input text, cursor, selection and scroll in one call.
 - **`<virtual-list>` parent fallback** - row bindings now fall back to the parent model when no per-row key exists, so global keys like `{{ s.items }}` work inside rows.

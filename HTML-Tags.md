@@ -361,3 +361,5 @@ item-slot:hover {
 | `tooltip="text"` | Hover tooltip |
 | `tooltip-i18n="key"` | Hover tooltip resolved through Minecraft i18n |
 | `tabindex="-1"` | Exclude from tab focus order |
+
+Tooltips are rendered above the widget tree, wrap long text, and are clamped to the GUI bounds so they stay visible near screen edges. Tooltips from rows inside `<virtual-list>` are rendered after the list viewport scissor is disabled, which prevents clipped row help text.

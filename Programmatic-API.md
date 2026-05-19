@@ -389,3 +389,5 @@ public class MyScreen extends TesseraScreen {
 - `mouseClicked()`, `mouseDragged()`, `mouseReleased()`, `mouseScrolled()`
 - `keyPressed()`, `charTyped()`
 - `renderTesseraOverlays()` — inventory picker, drag ghost, tooltips
+
+The built-in debug overlay keyboard toggle is disabled by default so normal menu/game keys are not stolen. Enable it with `-Dtesseraui.debug.hotkey=true`, then use `Ctrl+Alt+I`.
